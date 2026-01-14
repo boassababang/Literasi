@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiterasiMedia | Bicara lewat Tulisan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&family=Lora:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-flex">
+            <a href="#" class="logo" onclick="showPage('home')">Literasi<span>Media</span></a>
+            
+            <nav class="categories">
+                <span onclick="filterCategory('Pendidikan')">Pendidikan</span>
+                <span onclick="filterCategory('Esai')">Esai</span>
+                <span onclick="filterCategory('Artikel')">Artikel</span>
+                <span onclick="filterCategory('Masyarakat')">Masyarakat</span>
+                <span onclick="filterCategory('Filsafat')">Filsafat</span>
+                <span onclick="filterCategory('Opini')">Opini</span>
+            </nav>
+
+            <div class="nav-right">
+                <span id="user-display" class="user-name"></span>
+                <button id="auth-btn" class="btn-auth" onclick="toggleAuth()">Login</button>
+                <button class="btn-write" onclick="checkAuthAndWrite()">Kirim Artikel</button>
+            </div>
+        </div>
+    </header>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h3>Login Penulis</h3>
+            <p>Masukkan nama Anda untuk mencantumkan identitas penulis secara otomatis.</p>
+            <input type="text" id="login-name" placeholder="Nama Lengkap Penulis...">
+            <button class="btn-primary" onclick="login()">Masuk & Mulai Menulis</button>
+        </div>
+    </div>
+
+    <main class="container content-area">
+        <div id="page-home">
+            <h2 id="section-title" class="main-title">Berita Terbaru</h2>
+            <div id="news-feed" class="news-grid">
+                </div>
+        </div>
+
+        <div id="page-editor" style="display: none;">
+            <div class="editor-box">
+                <h2>Tulis Artikel Baru</h2>
+                <input type="text" id="post-title" placeholder="Judul Artikel..." class="input-large">
+                <select id="post-category" class="input-select">
+                    <option value="Pendidikan">Pendidikan</option>
+                    <option value="Esai">Esai</option>
+                    <option value="Artikel">Artikel</option>
+                    <option value="Masyarakat">Masyarakat</option>
+                    <option value="Filsafat">Filsafat</option>
+                    <option value="Opini">Opini</option>
+                </select>
+                <textarea id="post-content" placeholder="Tuliskan gagasan Anda di sini..."></textarea>
+                <button class="btn-primary" onclick="publishArticle()">Tayangkan Sekarang</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="owner-info">
+                <h4>Pemilik: Nama Pemilik</h4>
+                <p>Email: <a href="mailto:pemilik@website.com">pemilik@website.com</a></p>
+                <p>&copy; 2026 LiterasiMedia. Lisensi Milik Pemilik Website.</p>
+            </div>
+            <div class="social-links">
+                <p>Hubungi Kami:</p>
+                <a href="https://facebook.com" target="_blank">Facebook</a>
+                <a href="https://instagram.com" target="_blank">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
